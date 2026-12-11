@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Space Racer · Earthbound</title>
+  <link rel="icon" href="data:,"><link rel="stylesheet" href="./style.css?v=3">
+  <script type="importmap">
+    { "imports": { "three/webgpu": "./vendor/three.webgpu.js", "three/tsl": "./vendor/three.tsl.js" } }
+  </script>
+</head>
+<body data-mode="loading">
+  <canvas id="view" aria-label="Space Racer, flight to Earth"></canvas>
+  <header id="hud" hidden>
+    <span class="callsign">SPACE RACER</span>
+    <span>LIVES <b id="lives">3</b></span><span>SCORE <b id="score">0</b></span>
+    <span>ARRIVAL <b id="distance">3 600</b> m</span>
+  </header>
+  <div id="reticle" aria-hidden="true"></div>
+  <div id="cockpit" hidden aria-hidden="true"></div>
+  <aside id="radar-panel" hidden>
+    <div id="radar-frame"></div>
+    <span>PROXIMITY RADAR</span>
+    <div id="radar-key"><span>Above</span><span>Level</span><span>Below</span></div>
+  </aside>
+  <p id="flight-info" hidden></p>
+  <section id="overlay" hidden>
+    <p id="eyebrow">SPACE RACER</p><h1 id="heading">Earthbound</h1>
+    <p id="message">Reach Earth with at least one life. Destroy or dodge the asteroids ahead.</p>
+    <dl id="controls">
+      <div><dt>A / D or ← / →</dt><dd>Left / right</dd></div><div><dt>↑ / ↓</dt><dd>Up / down</dd></div>
+      <div><dt>W / S</dt><dd>Speed</dd></div><div><dt>Enter</dt><dd>Launch</dd></div>
+      <div><dt>Space</dt><dd>Laser</dd></div><div><dt>C / F</dt><dd>View / fold wings</dd></div>
+      <div><dt>P / G</dt><dd>Pause / God Mode</dd></div><div><dt>R</dt><dd>Restart</dd></div>
+    </dl>
+    <button type="button" id="action">Launch flight <span>↗</span></button>
+  </section>
+  <p id="status" role="status">Loading flight…</p>
+  <script type="module" src="./src/main.js?v=5"></script>
+</body>
+</html>
