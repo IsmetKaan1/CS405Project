@@ -22,6 +22,11 @@ function controls(start, end, initialVelocity, finalVelocity, duration) {
     end.clone().addScaledVector(finalVelocity, -duration / 3), end.clone()];
 }
 
+function advance(path, dt) {
+  path.elapsed = Math.min(path.duration, path.elapsed + dt);
+  return path.elapsed / path.duration;
+}
+
 export class FlightCamera {
   constructor(camera, ship) {
     this.camera = camera;
@@ -79,8 +84,7 @@ export class FlightCamera {
 
   sample(dt, shipVelocity, remainingFrameTime = 0) {
     const p = this.path;
-    p.elapsed = Math.min(p.duration, p.elapsed + dt);
-    const t = p.elapsed / p.duration;
+    const t = advance(p, dt);
     cubic(p.eye, t, this.eye);
     cubic(p.aim, t, this.aim);
     velocity(p.eye, t, p.duration, this.eyeVelocity);
@@ -170,11 +174,30 @@ export class FlightCamera {
 
   startReturn() {
     const local = point => point.clone().sub(this.ship.position);
-    this.makePath(local(this.eye), local(this.aim), local(this.saved.eye), local(this.saved.aim), this.zero, 0.85, true, this.zero);
+    const duration = 0.85;
+    // Interpolate distance and angles so opposite views never pull the target through the eye.
+    const look = ({ eye, aim }) => {
+      const { radius, phi, theta } = new THREE.Spherical().setFromVector3(aim.clone().sub(eye));
+      return v(radius, phi, theta);
+    };
+    const start = look(this), end = look(this.saved);
+    const turn = end.z - start.z;
+    end.z = start.z + Math.atan2(Math.sin(turn), Math.cos(turn)); // Shortest yaw across ±π.
+    this.path = {
+      eye: controls(local(this.eye), local(this.saved.eye), this.eyeVelocity, this.zero, duration),
+      look: [start, start, end, end],
+      elapsed: 0, duration
+    };
   }
 
   returnFromFree(dt) {
-    if (!this.sample(dt, this.zero))
+    const p = this.path;
+    const t = advance(p, dt);
+    cubic(p.eye, t, this.eye).add(this.ship.position);
+    const { x: radius, y: phi, z: theta } = cubic(p.look, t, this.aim);
+    this.aim.setFromSphericalCoords(radius, phi, theta).add(this.eye);
+    this.camera.lookAt(this.aim);
+    if (t < 1)
       return false;
     this.path = this.saved.path;
     this.eyeVelocity.copy(this.saved.eyeVelocity);

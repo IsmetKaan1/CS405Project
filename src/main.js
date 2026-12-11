@@ -231,9 +231,10 @@ class SpaceRacer {
       this.particles.update(realDt, this.ship, this.velocity);
       this.world.earth.rotation.y += 0.035 * realDt;
     }
-    const inCockpit = this.rig.view === 'cockpit' && !['god', 'returning'].includes(this.mode);
+    const freeCamera = this.mode === 'god' || this.mode === 'returning';
+    const inCockpit = this.rig.view === 'cockpit' && !freeCamera;
     this.ship.canopy.visible = !inCockpit;
-    this.ship.hull.visible = this.immunity <= 0 || Math.floor(this.immunity * 10) % 2 === 0;
+    this.ship.hull.visible = freeCamera || this.immunity <= 0 || Math.floor(this.immunity * 10) % 2 === 0;
     $('cockpit').hidden = !inCockpit;
     document.body.dataset.hit = String(this.immunity > 0 && Math.floor(this.immunity * 10) % 2 === 0);
     this.camera.updateMatrixWorld();
