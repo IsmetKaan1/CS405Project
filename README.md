@@ -72,4 +72,4 @@ The import map and renderer setup follow `race/index.html` and `race/steps/step0
 
 ## AI assistance
 
-I used OpenAI Codex to adapt the Week 09 examples, write most of the game code, generate textures with scripts, explain the graphics and debug gameplay. I chose the game design and techniques, tested the game manually and approved the final version. I kept the resulting implementation and textures. Codex also ran regression tests, prepared this README and the report, and automated keyboard input and screen capture for the gameplay video.
+I used OpenAI Codex to adapt the Week 09 examples, write most of the game code, generate textures with scripts, explain the graphics and debug gameplay. I chose the game design and techniques, tested the game manually and approved the final version. I kept the resulting implementation and textures. Codex also ran regression tests, helped with the wording of this README and the report.
